@@ -1,32 +1,56 @@
-# React + TypeScript + Vite
+# Website Institucional & Simulador de Pré-Orçamento — Grupo B.M.A & Filhos
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Website desenvolvido em **React + TypeScript + Vite + Tailwind CSS v4**, pronto a publicar em qualquer alojamento estático (cPanel, Apache/Nginx, Cloudflare Pages, Vercel ou Netlify).
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 1. Requisitos & Instalação Local
+Certifique-se de que tem o **Node.js (v18+)** instalado.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # abre em http://localhost:5173 para testar localmente
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## 2. Como usar o Painel de Controlo Admin
+O site inclui um **Painel Admin** integrado para editar textos, contactos, preços por m² do simulador e obras do portfólio sem mexer diretamente em código:
+
+1. Desça até ao **rodapé** do site e clique no botão **`Admin`** (canto inferior direito).
+2. Introduza o código PIN padrão: **`bma2026`**
+   - *(Para alterar o PIN, edite `const ADMIN_PIN = 'bma2026'` em `src/components/AdminModal.tsx`.)*
+3. Faça as alterações pretendidas nas abas:
+   - **Empresa & Contactos** (telefone, WhatsApp, e-mail, morada, frase principal)
+   - **Simulador (€/m²)** (intervalos de preço por m² para Residencial, Comercial e Armazém)
+   - **Obras / Portfólio** (adicionar, editar ou remover projetos)
+4. Clique em **Guardar Pré-Visualização** para testar imediatamente no browser.
+5. Para tornar as alterações **permanentes para todos os visitantes**:
+   - Vá ao separador **Exportar & Publicar** e clique em **Descarregar `siteData.ts`**;
+   - Substitua o ficheiro `src/data/siteData.ts` pelo ficheiro descarregado;
+   - Execute `npm run build` e publique a nova pasta `dist/`.
+
+---
+
+## 3. Como substituir as imagens por fotos reais das obras
+Coloque as fotografias reais da empresa na pasta `public/images/` mantendo os nomes (ou atualizando os caminhos no Painel Admin):
+- `public/images/hero-roof.jpg`
+- `public/images/service-sandwich.jpg`
+- `public/images/service-renovation.jpg`
+- `public/images/project-pavilion.jpg`
+
+---
+
+## 4. Como gerar e publicar em produção (`www.grupobma.pt`)
+```bash
+npm run build
+```
+O comando gera a pasta **`dist/`** com todos os ficheiros otimizados.
+- **Alojamento tradicional (cPanel / FTP)**: carregue o conteúdo da pasta `dist/` para `public_html/`.
+- **Cloudflare Pages / Vercel / Netlify**: configure o comando de build `npm run build` e o diretório de saída `dist`.
+
+*(Nota: se publicar na raiz do domínio `www.grupobma.pt`, certifique-se de que `base` em `vite.config.ts` está definido como `'/'` ou `'./'`.)*
+
+---
+
+Desenvolvido por [lumar.email](https://lumar.email).

@@ -1,7 +1,9 @@
 import { Phone, Mail, MapPin, MessageCircle, Globe } from 'lucide-react';
-import { COMPANY_INFO } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 export function ContactSection() {
+  const { data } = useSiteData();
+  const COMPANY_INFO = data.company;
   return (
     <section id="contactos" className="bg-[#F6EFE6] py-20 sm:py-24 border-t border-[#DFCBB2]/70">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

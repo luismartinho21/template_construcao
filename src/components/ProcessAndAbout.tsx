@@ -1,7 +1,10 @@
 import { Building2, Compass, HardHat, Award } from 'lucide-react';
-import { PROCESS_STEPS, COMPANY_INFO } from '../data/siteData';
+import { PROCESS_STEPS } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 export function ProcessAndAbout() {
+  const { data } = useSiteData();
+  const COMPANY_INFO = data.company;
   return (
     <>
       {/* Process */}

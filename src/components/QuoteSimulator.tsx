@@ -7,7 +7,7 @@ import {
   MessageCircle,
   RotateCcw,
 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 type WorkCategory = 'Residencial' | 'Comercial' | 'Armazém';
 type WorkNature = 'Remodelação' | 'Construção';
@@ -19,22 +19,10 @@ type DecisionPhase =
 
 const TOTAL_STEPS = 6;
 
-const BASE_RATE_PER_M2: Record<WorkCategory, Record<WorkNature, [number, number]>> = {
-  Residencial: {
-    Remodelação: [450, 750],
-    Construção: [950, 1400],
-  },
-  Comercial: {
-    Remodelação: [400, 700],
-    Construção: [850, 1250],
-  },
-  Armazém: {
-    Remodelação: [220, 380],
-    Construção: [420, 680],
-  },
-};
-
 export function QuoteSimulator() {
+  const { data } = useSiteData();
+  const COMPANY_INFO = data.company;
+  const BASE_RATE_PER_M2 = data.simulatorRates;
   const [step, setStep] = useState(1);
   const [workCategory, setWorkCategory] = useState<WorkCategory>('Residencial');
   const [workNature, setWorkNature] = useState<WorkNature>('Remodelação');

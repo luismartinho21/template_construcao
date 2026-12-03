@@ -1,5 +1,6 @@
 import { ChevronRight, Clock, Users, Building2, Award, MapPin } from 'lucide-react';
-import { COMPANY_INFO, METRICS } from '../data/siteData';
+import { METRICS } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 import { AnimatedCounter } from './AnimatedCounter';
 
 const METRIC_ICONS = {
@@ -11,6 +12,8 @@ const METRIC_ICONS = {
 } as const;
 
 export function Hero() {
+  const { data } = useSiteData();
+  const COMPANY_INFO = data.company;
   return (
     <section
       id="topo"

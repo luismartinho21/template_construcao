@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { MapPin, Ruler, Clock, ArrowUpRight } from 'lucide-react';
-import { PROJECTS, type ProjectItem } from '../data/siteData';
+import { type ProjectItem } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 const CATEGORIES = ['Todos', 'Construção Civil', 'Remodelações', 'Armazéns & Coberturas'] as const;
 
 export function ProjectsSection() {
+  const { data } = useSiteData();
+  const PROJECTS = data.projects;
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>('Todos');
   const [selected, setSelected] = useState<ProjectItem | null>(null);
 

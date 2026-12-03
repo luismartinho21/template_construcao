@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
-import { SERVICES } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 export function ServicesSection() {
+  const { data } = useSiteData();
+  const SERVICES = data.services;
   const [activeId, setActiveId] = useState<string>(SERVICES[0].id);
   const activeService = SERVICES.find((s) => s.id === activeId) ?? SERVICES[0];
 

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Phone, ChevronRight } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { COMPANY_INFO } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 const NAV_LINKS = [
   { label: 'Serviços', href: '#servicos' },
@@ -12,6 +12,8 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
+  const { data } = useSiteData();
+  const COMPANY_INFO = data.company;
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 

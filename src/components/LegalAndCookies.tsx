@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Cookie, ShieldCheck, X } from 'lucide-react';
-import { COMPANY_INFO } from '../data/siteData';
+import { useSiteData } from '../context/SiteDataContext';
 
 export type LegalDocType = 'privacy' | 'cookies' | 'terms' | null;
 
@@ -163,6 +163,8 @@ export function LegalModal({
   doc: LegalDocType;
   onClose: () => void;
 }) {
+  const { data } = useSiteData();
+  const COMPANY_INFO = data.company;
   if (!doc) return null;
 
   const titles: Record<Exclude<LegalDocType, null>, string> = {
