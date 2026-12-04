@@ -4,22 +4,18 @@ import {
   Lock,
   Save,
   RotateCcw,
-  Download,
-  Copy,
-  Check,
   Plus,
   Trash2,
   Building2,
   Calculator,
   FolderKanban,
-  FileCode2,
 } from 'lucide-react';
 import { useSiteData } from '../context/SiteDataContext';
 import type { ProjectItem, SiteData } from '../data/siteData';
 
 const ADMIN_PIN = 'admin2026';
 
-type AdminTab = 'company' | 'simulator' | 'projects' | 'export';
+type AdminTab = 'company' | 'simulator' | 'projects';
 
 interface AdminModalProps {
   open: boolean;
@@ -35,7 +31,6 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
   const [tab, setTab] = useState<AdminTab>('company');
   const [draft, setDraft] = useState<SiteData>(data);
   const [savedToast, setSavedToast] = useState(false);
-  const [copied, setCopied] = useState(false);
 
   if (!open) return null;
 
@@ -81,115 +76,6 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
       ...prev,
       projects: prev.projects.filter((p) => p.id !== id),
     }));
-  };
-
-  const generateSiteDataCode = () => {
-    return `// Ficheiro gerado pelo Painel Admin — substitua src/data/siteData.ts e execute "npm run build"
-export interface ServiceItem {
-  id: string;
-  badge: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  highlights: string[];
-  image: string;
-}
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  category: 'Construção Civil' | 'Remodelações' | 'Armazéns & Coberturas';
-  location: string;
-  area: string;
-  duration: string;
-  summary: string;
-  specs: string[];
-  image: string;
-}
-
-export interface SiteData {
-  company: {
-    name: string;
-    shortName: string;
-    heroBadge: string;
-    tagline: string;
-    phoneDisplay: string;
-    phoneHref: string;
-    whatsappBase: string;
-    email: string;
-    website: string;
-    instagram: string;
-    instagramHref: string;
-    address: string;
-    postalCode: string;
-    region: string;
-  };
-  simulatorRates: {
-    Residencial: { Remodelação: [number, number]; Construção: [number, number] };
-    Comercial: { Remodelação: [number, number]; Construção: [number, number] };
-    Armazém: { Remodelação: [number, number]; Construção: [number, number] };
-  };
-  services: ServiceItem[];
-  projects: ProjectItem[];
-}
-
-export const METRICS = [
-  { value: '+20', label: 'Anos de Experiência', key: 'experience' },
-  { value: '+20', label: 'Profissionais', key: 'team' },
-  { value: '1000+', label: 'Projetos Concluídos', key: 'projects' },
-  { value: '1000+', label: 'Clientes Satisfeitos', key: 'clients' },
-  { value: 'Norte a Sul', label: 'Atuação Nacional', key: 'coverage' },
-] as const;
-
-export const PROCESS_STEPS = [
-  {
-    step: '01',
-    title: 'Pré-Orçamento & Diagnóstico',
-    description:
-      'Simule o seu pré-orçamento online ou agende uma visita técnica para avaliarmos o imóvel e as suas necessidades.',
-  },
-  {
-    step: '02',
-    title: 'Proposta Detalhada',
-    description:
-      'Apresentamos um orçamento claro com especificações técnicas, materiais certificados e prazos definidos.',
-  },
-  {
-    step: '03',
-    title: 'Apoio de Obra & Execução',
-    description:
-      'Equipas próprias multidisciplinares no terreno, com fornecimento de materiais e rigor em cada fase.',
-  },
-  {
-    step: '04',
-    title: 'Entrega & Garantia',
-    description:
-      'Do início ao fim da obra, entregamos soluções práticas, seguras e bem executadas com garantia.',
-  },
-];
-
-export const DEFAULT_SITE_DATA: SiteData = ${JSON.stringify(draft, null, 2)};
-
-export const COMPANY_INFO = DEFAULT_SITE_DATA.company;
-export const SERVICES = DEFAULT_SITE_DATA.services;
-export const PROJECTS = DEFAULT_SITE_DATA.projects;
-`;
-  };
-
-  const handleCopyCode = async () => {
-    await navigator.clipboard.writeText(generateSiteDataCode());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleDownloadCode = () => {
-    const blob = new Blob([generateSiteDataCode()], { type: 'text/typescript;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'siteData.ts';
-    a.click();
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -264,7 +150,6 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                 { id: 'company', label: 'Empresa & Contactos', icon: Building2 },
                 { id: 'simulator', label: 'Simulador (€/m²)', icon: Calculator },
                 { id: 'projects', label: 'Obras / Portfólio', icon: FolderKanban },
-                { id: 'export', label: 'Exportar & Publicar', icon: FileCode2 },
               ].map((item) => {
                 const Icon = item.icon;
                 const active = tab === item.id;
@@ -512,49 +397,6 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                       />
                     </div>
                   ))}
-                </div>
-              )}
-
-              {tab === 'export' && (
-                <div className="space-y-4">
-                  <div className="rounded-2xl border border-[#FB923C]/30 bg-[#111113] p-5">
-                    <h4 className="font-display text-sm font-bold text-[#EC4899]">
-                      Como publicar alterações permanentes no servidor
-                    </h4>
-                    <ol className="mt-2.5 list-decimal pl-5 space-y-1.5 text-xs text-[#F3D0C4]/85 leading-relaxed">
-                      <li>
-                        Clique em <strong>Guardar Pré-Visualização</strong> abaixo para testar as
-                        alterações neste browser.
-                      </li>
-                      <li>
-                        Quando estiver satisfeito, clique em{' '}
-                        <strong>Descarregar siteData.ts</strong> (ou <strong>Copiar Código</strong>).
-                      </li>
-                      <li>
-                        Substitua o ficheiro <code className="text-white">src/data/siteData.ts</code>{' '}
-                        no projeto e execute <code className="text-white">npm run build</code>.
-                      </li>
-                    </ol>
-
-                    <div className="mt-5 flex flex-wrap gap-3">
-                      <button
-                        type="button"
-                        onClick={handleDownloadCode}
-                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F472B6] to-[#F97316] px-4 py-2.5 text-xs font-bold text-white hover:brightness-110"
-                      >
-                        <Download className="h-4 w-4" />
-                        <span>Descarregar siteData.ts</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleCopyCode}
-                        className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#18181B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10"
-                      >
-                        {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
-                        <span>{copied ? 'Copiado!' : 'Copiar Código'}</span>
-                      </button>
-                    </div>
-                  </div>
                 </div>
               )}
             </div>

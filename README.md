@@ -28,11 +28,7 @@ O site inclui um **Painel Admin** integrado para editar textos, contactos, preç
    - **Empresa & Contactos** (telefone, WhatsApp, e-mail, morada, frase principal)
    - **Simulador (€/m²)** (intervalos de preço por m² para Residencial, Comercial e Armazém)
    - **Obras / Portfólio** (adicionar, editar ou remover projetos)
-4. Clique em **Guardar Pré-Visualização** para testar imediatamente no browser.
-5. Para tornar as alterações **permanentes para todos os visitantes**:
-   - Vá ao separador **Exportar & Publicar** e clique em **Descarregar `siteData.ts`**;
-   - Substitua o ficheiro `src/data/siteData.ts` pelo ficheiro descarregado;
-   - Execute `npm run build` e publique a nova pasta `dist/`.
+4. Clique em **Guardar Pré-Visualização** para testar imediatamente no browser (as alterações ficam guardadas apenas localmente neste browser).
 
 ---
 
