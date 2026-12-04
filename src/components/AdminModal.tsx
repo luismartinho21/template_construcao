@@ -198,20 +198,20 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
       onClick={onClose}
     >
       <div
-        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#C88A4B]/40 bg-[#1E1510] text-[#FFFBF6] shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[#FB923C]/40 bg-[#18181B] text-[#FFFFFF] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C88A4B]/20 text-[#E5B869]">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FB923C]/20 text-[#EC4899]">
               <Lock className="h-4 w-4" />
             </div>
             <div>
               <h3 className="font-display text-base font-extrabold text-white">
                 Painel de Controlo Admin
               </h3>
-              <p className="text-[11px] text-[#DECBB4]/70">
+              <p className="text-[11px] text-[#F3D0C4]/70">
                 Gestão interna de conteúdos, simulador e portfólio
               </p>
             </div>
@@ -229,12 +229,12 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
         {!unlocked ? (
           /* PIN Gate */
           <form onSubmit={handleUnlock} className="p-8 text-center max-w-sm mx-auto">
-            <Lock className="mx-auto h-10 w-10 text-[#E5B869]" />
+            <Lock className="mx-auto h-10 w-10 text-[#EC4899]" />
             <h4 className="mt-4 font-display text-lg font-bold text-white">
               Acesso Reservado à Equipa
             </h4>
-            <p className="mt-1 text-xs text-[#DECBB4]/75">
-              Introduza o código de acesso (PIN padrão: <code className="text-[#E5B869]">admin2026</code>)
+            <p className="mt-1 text-xs text-[#F3D0C4]/75">
+              Introduza o código de acesso (PIN padrão: <code className="text-[#EC4899]">admin2026</code>)
             </p>
             <input
               type="password"
@@ -242,7 +242,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
               onChange={(e) => setPinInput(e.target.value)}
               placeholder="Código PIN"
               autoFocus
-              className="mt-5 w-full rounded-xl border border-white/15 bg-[#150F0B] px-4 py-3 text-center text-sm font-semibold text-white outline-none focus:border-[#E5B869]"
+              className="mt-5 w-full rounded-xl border border-white/15 bg-[#111113] px-4 py-3 text-center text-sm font-semibold text-white outline-none focus:border-[#EC4899]"
             />
             {pinError && (
               <p className="mt-2 text-xs font-semibold text-red-400">
@@ -251,7 +251,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
             )}
             <button
               type="submit"
-              className="mt-4 w-full rounded-xl bg-gradient-to-r from-[#D4A359] to-[#B57436] py-3 text-sm font-bold text-white hover:brightness-110"
+              className="mt-4 w-full rounded-xl bg-gradient-to-r from-[#F472B6] to-[#F97316] py-3 text-sm font-bold text-white hover:brightness-110"
             >
               Desbloquear Painel
             </button>
@@ -259,7 +259,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
         ) : (
           <>
             {/* Tabs */}
-            <div className="flex flex-wrap gap-2 border-b border-white/10 bg-[#150F0B]/60 px-6 py-3">
+            <div className="flex flex-wrap gap-2 border-b border-white/10 bg-[#111113]/60 px-6 py-3">
               {[
                 { id: 'company', label: 'Empresa & Contactos', icon: Building2 },
                 { id: 'simulator', label: 'Simulador (€/m²)', icon: Calculator },
@@ -275,8 +275,8 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                     onClick={() => setTab(item.id as AdminTab)}
                     className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all ${
                       active
-                        ? 'bg-[#C88A4B] text-white'
-                        : 'text-[#DECBB4]/80 hover:bg-white/5 hover:text-white'
+                        ? 'bg-[#FB923C] text-white'
+                        : 'text-[#F3D0C4]/80 hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -305,7 +305,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                     ] as const
                   ).map(([field, label]) => (
                     <div key={field} className={field === 'tagline' ? 'sm:col-span-2' : ''}>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#DECBB4]/70 mb-1">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#F3D0C4]/70 mb-1">
                         {label}
                       </label>
                       <input
@@ -323,7 +323,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                             return { ...prev, company: updatedCompany };
                           });
                         }}
-                        className="w-full rounded-xl border border-white/15 bg-[#150F0B] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#E5B869]"
+                        className="w-full rounded-xl border border-white/15 bg-[#111113] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#EC4899]"
                       />
                     </div>
                   ))}
@@ -332,16 +332,16 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
 
               {tab === 'simulator' && (
                 <div className="space-y-4">
-                  <p className="text-xs text-[#DECBB4]/80">
+                  <p className="text-xs text-[#F3D0C4]/80">
                     Ajuste os intervalos de preço indicativo por m² (€/m²) usados no Simulador de
                     Pré-Orçamento:
                   </p>
                   {(['Residencial', 'Comercial', 'Armazém'] as const).map((cat) => (
                     <div
                       key={cat}
-                      className="rounded-2xl border border-white/10 bg-[#150F0B]/70 p-4"
+                      className="rounded-2xl border border-white/10 bg-[#111113]/70 p-4"
                     >
-                      <h4 className="font-display text-sm font-bold text-[#E5B869] mb-3">{cat}</h4>
+                      <h4 className="font-display text-sm font-bold text-[#EC4899] mb-3">{cat}</h4>
                       <div className="grid gap-4 sm:grid-cols-2">
                         {(['Remodelação', 'Construção'] as const).map((nat) => (
                           <div key={nat} className="space-y-2">
@@ -363,7 +363,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                                     },
                                   }));
                                 }}
-                                className="w-full rounded-lg border border-white/15 bg-[#1E1510] px-3 py-2 text-xs text-white"
+                                className="w-full rounded-lg border border-white/15 bg-[#18181B] px-3 py-2 text-xs text-white"
                                 placeholder="Mín"
                               />
                               <span className="text-xs text-zinc-400">a</span>
@@ -383,7 +383,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                                     },
                                   }));
                                 }}
-                                className="w-full rounded-lg border border-white/15 bg-[#1E1510] px-3 py-2 text-xs text-white"
+                                className="w-full rounded-lg border border-white/15 bg-[#18181B] px-3 py-2 text-xs text-white"
                                 placeholder="Máx"
                               />
                             </div>
@@ -398,13 +398,13 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
               {tab === 'projects' && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <p className="text-xs text-[#DECBB4]/80">
+                    <p className="text-xs text-[#F3D0C4]/80">
                       Edite, adicione ou remova obras do portfólio:
                     </p>
                     <button
                       type="button"
                       onClick={handleAddProject}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#C88A4B] px-3.5 py-2 text-xs font-bold text-white hover:brightness-110"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#FB923C] px-3.5 py-2 text-xs font-bold text-white hover:brightness-110"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Adicionar Obra</span>
@@ -414,10 +414,10 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                   {draft.projects.map((proj, idx) => (
                     <div
                       key={proj.id}
-                      className="rounded-2xl border border-white/10 bg-[#150F0B]/70 p-4 space-y-3"
+                      className="rounded-2xl border border-white/10 bg-[#111113]/70 p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#E5B869]">
+                        <span className="text-xs font-bold text-[#EC4899]">
                           Obra #{idx + 1}
                         </span>
                         <button
@@ -444,7 +444,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                             }));
                           }}
                           placeholder="Título da obra"
-                          className="rounded-lg border border-white/15 bg-[#1E1510] px-3 py-2 text-xs text-white"
+                          className="rounded-lg border border-white/15 bg-[#18181B] px-3 py-2 text-xs text-white"
                         />
                         <select
                           value={proj.category}
@@ -457,7 +457,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                               ),
                             }));
                           }}
-                          className="rounded-lg border border-white/15 bg-[#1E1510] px-3 py-2 text-xs text-white"
+                          className="rounded-lg border border-white/15 bg-[#18181B] px-3 py-2 text-xs text-white"
                         >
                           <option value="Construção Civil">Construção Civil</option>
                           <option value="Remodelações">Remodelações</option>
@@ -476,7 +476,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                             }));
                           }}
                           placeholder="Localização"
-                          className="rounded-lg border border-white/15 bg-[#1E1510] px-3 py-2 text-xs text-white"
+                          className="rounded-lg border border-white/15 bg-[#18181B] px-3 py-2 text-xs text-white"
                         />
                         <input
                           type="text"
@@ -491,7 +491,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                             }));
                           }}
                           placeholder="Caminho da imagem (ex: ./images/obra1.jpg)"
-                          className="rounded-lg border border-white/15 bg-[#1E1510] px-3 py-2 text-xs text-white"
+                          className="rounded-lg border border-white/15 bg-[#18181B] px-3 py-2 text-xs text-white"
                         />
                       </div>
 
@@ -508,7 +508,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                           }));
                         }}
                         placeholder="Resumo da obra"
-                        className="w-full rounded-lg border border-white/15 bg-[#1E1510] px-3 py-2 text-xs text-white"
+                        className="w-full rounded-lg border border-white/15 bg-[#18181B] px-3 py-2 text-xs text-white"
                       />
                     </div>
                   ))}
@@ -517,11 +517,11 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
 
               {tab === 'export' && (
                 <div className="space-y-4">
-                  <div className="rounded-2xl border border-[#C88A4B]/30 bg-[#150F0B] p-5">
-                    <h4 className="font-display text-sm font-bold text-[#E5B869]">
+                  <div className="rounded-2xl border border-[#FB923C]/30 bg-[#111113] p-5">
+                    <h4 className="font-display text-sm font-bold text-[#EC4899]">
                       Como publicar alterações permanentes no servidor
                     </h4>
-                    <ol className="mt-2.5 list-decimal pl-5 space-y-1.5 text-xs text-[#DECBB4]/85 leading-relaxed">
+                    <ol className="mt-2.5 list-decimal pl-5 space-y-1.5 text-xs text-[#F3D0C4]/85 leading-relaxed">
                       <li>
                         Clique em <strong>Guardar Pré-Visualização</strong> abaixo para testar as
                         alterações neste browser.
@@ -540,7 +540,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                       <button
                         type="button"
                         onClick={handleDownloadCode}
-                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4A359] to-[#B57436] px-4 py-2.5 text-xs font-bold text-white hover:brightness-110"
+                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F472B6] to-[#F97316] px-4 py-2.5 text-xs font-bold text-white hover:brightness-110"
                       >
                         <Download className="h-4 w-4" />
                         <span>Descarregar siteData.ts</span>
@@ -548,7 +548,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                       <button
                         type="button"
                         onClick={handleCopyCode}
-                        className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#1E1510] px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10"
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#18181B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/10"
                       >
                         {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
                         <span>{copied ? 'Copiado!' : 'Copiar Código'}</span>
@@ -560,7 +560,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
             </div>
 
             {/* Footer Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#150F0B] px-6 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#111113] px-6 py-4">
               <button
                 type="button"
                 onClick={handleReset}
@@ -579,7 +579,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
                 <button
                   type="button"
                   onClick={handleSaveLive}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4A359] to-[#B57436] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#F472B6] to-[#F97316] px-5 py-2.5 text-xs font-bold text-white shadow-md hover:brightness-110"
                 >
                   <Save className="h-4 w-4" />
                   <span>Guardar Pré-Visualização</span>

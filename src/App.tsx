@@ -18,7 +18,7 @@ export function App() {
 
   return (
     <SiteDataProvider>
-      <div className="min-h-screen bg-[#F6EFE6] text-[#1E1510]">
+      <div className="min-h-screen bg-[#FFFAF7] text-[#18181B]">
         <Navbar />
         <main>
           <Hero />

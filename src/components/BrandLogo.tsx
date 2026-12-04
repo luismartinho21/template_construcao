@@ -8,9 +8,9 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
       >
         <defs>
           <linearGradient id="brandGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#E6CA7A" />
-            <stop offset="50%" stopColor="#C9A449" />
-            <stop offset="100%" stopColor="#9E7B2F" />
+            <stop offset="0%" stopColor="#FB923C" />
+            <stop offset="50%" stopColor="#F97316" />
+            <stop offset="100%" stopColor="#EC4899" />
           </linearGradient>
         </defs>
         <polygon points="32,4 54,32 32,60 10,32" stroke="url(#brandGold)" strokeWidth="2.2" />
@@ -23,7 +23,7 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
           fontFamily="Plus Jakarta Sans, Arial, sans-serif"
           fontWeight="800"
           fontSize="6.3"
-          fill="#0B0C0E"
+          fill="#FFFFFF"
           letterSpacing="0.5"
         >
           VÉRTICE OBRA
@@ -34,7 +34,7 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
         <span className="font-display text-sm font-extrabold tracking-wider text-white sm:text-base leading-none">
           VÉRTICE OBRA
         </span>
-        <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D4B45A]">
+        <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F472B6]">
           &amp; Construções, Lda.
         </span>
       </div>

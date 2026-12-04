@@ -46,23 +46,23 @@ export function CookieBanner({ onOpenLegal, forceOpen, onCloseForce }: CookieBan
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 p-4 sm:p-6 pointer-events-none">
-      <div className="mx-auto max-w-4xl pointer-events-auto rounded-2xl border border-[#C88A4B]/45 bg-[#1E1510]/95 p-5 sm:p-6 shadow-2xl backdrop-blur-md">
+      <div className="mx-auto max-w-4xl pointer-events-auto rounded-2xl border border-[#FB923C]/45 bg-[#18181B]/95 p-5 sm:p-6 shadow-2xl backdrop-blur-md">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C88A4B]/20 text-[#E5B869]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FB923C]/20 text-[#EC4899]">
               <Cookie className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-sm font-bold text-[#FFFBF6] sm:text-base">
+              <h3 className="font-display text-sm font-bold text-[#FFFFFF] sm:text-base">
                 Cookies &amp; Privacidade (RGPD)
               </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#EFE4D6] sm:text-sm">
+              <p className="mt-1 text-xs leading-relaxed text-[#FFF1E8] sm:text-sm">
                 Utilizamos cookies essenciais para o funcionamento do site e cookies analíticos
                 opcionais para melhorar a sua experiência. Consulte a nossa{' '}
                 <button
                   type="button"
                   onClick={() => onOpenLegal('privacy')}
-                  className="font-semibold text-[#E5B869] underline hover:text-white"
+                  className="font-semibold text-[#EC4899] underline hover:text-white"
                 >
                   Política de Privacidade
                 </button>{' '}
@@ -70,7 +70,7 @@ export function CookieBanner({ onOpenLegal, forceOpen, onCloseForce }: CookieBan
                 <button
                   type="button"
                   onClick={() => onOpenLegal('cookies')}
-                  className="font-semibold text-[#E5B869] underline hover:text-white"
+                  className="font-semibold text-[#EC4899] underline hover:text-white"
                 >
                   Política de Cookies
                 </button>
@@ -110,7 +110,7 @@ export function CookieBanner({ onOpenLegal, forceOpen, onCloseForce }: CookieBan
                 type="checkbox"
                 checked={analyticsEnabled}
                 onChange={(e) => setAnalyticsEnabled(e.target.checked)}
-                className="h-4 w-4 accent-[#C9A449]"
+                className="h-4 w-4 accent-[#F97316]"
               />
             </label>
           </div>
@@ -129,7 +129,7 @@ export function CookieBanner({ onOpenLegal, forceOpen, onCloseForce }: CookieBan
             <button
               type="button"
               onClick={() => saveConsent(analyticsEnabled)}
-              className="rounded-xl border border-[#C9A449]/40 px-4 py-2 text-xs font-semibold text-[#D4B45A] hover:bg-[#C9A449]/10"
+              className="rounded-xl border border-[#F97316]/40 px-4 py-2 text-xs font-semibold text-[#F472B6] hover:bg-[#F97316]/10"
             >
               Guardar Preferências
             </button>
@@ -146,7 +146,7 @@ export function CookieBanner({ onOpenLegal, forceOpen, onCloseForce }: CookieBan
           <button
             type="button"
             onClick={() => saveConsent(true)}
-            className="rounded-xl bg-gradient-to-r from-[#D4A359] to-[#B57436] px-5 py-2 text-xs font-bold text-white hover:brightness-110"
+            className="rounded-xl bg-gradient-to-r from-[#F472B6] to-[#F97316] px-5 py-2 text-xs font-bold text-white hover:brightness-110"
           >
             Aceitar Todos
           </button>
@@ -179,12 +179,12 @@ export function LegalModal({
       onClick={onClose}
     >
       <div
-        className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#C9A449]/30 bg-[#141518] p-6 sm:p-8 text-zinc-300 shadow-2xl"
+        className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#F97316]/30 bg-[#141518] p-6 sm:p-8 text-zinc-300 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <ShieldCheck className="h-6 w-6 shrink-0 text-[#D4B45A]" />
+            <ShieldCheck className="h-6 w-6 shrink-0 text-[#F472B6]" />
             <h3 className="font-display text-lg font-extrabold text-white sm:text-xl">
               {titles[doc]}
             </h3>
@@ -218,7 +218,7 @@ export function LegalModal({
               <p>
                 Não partilhamos os seus dados com terceiros para fins comerciais. Pode solicitar a
                 retificação, portabilidade ou eliminação dos seus dados a qualquer momento através
-                do e-mail <strong className="text-[#D4B45A]">{COMPANY_INFO.email}</strong>.
+                do e-mail <strong className="text-[#F472B6]">{COMPANY_INFO.email}</strong>.
               </p>
             </>
           )}
@@ -261,7 +261,7 @@ export function LegalModal({
                   href="https://lumar.email"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#D4B45A] underline"
+                  className="font-semibold text-[#F472B6] underline"
                 >
                   lumar.agency
                 </a>
@@ -275,7 +275,7 @@ export function LegalModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-gradient-to-r from-[#C9A449] to-[#B08A32] px-5 py-2.5 text-sm font-bold text-[#0B0C0E]"
+            className="rounded-xl bg-gradient-to-r from-[#F97316] to-[#DB2777] px-5 py-2.5 text-sm font-bold text-[#0B0C0E]"
           >
             Compreendido
           </button>
