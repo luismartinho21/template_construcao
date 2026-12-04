@@ -17,7 +17,7 @@ import {
 import { useSiteData } from '../context/SiteDataContext';
 import type { ProjectItem, SiteData } from '../data/siteData';
 
-const ADMIN_PIN = 'bma2026';
+const ADMIN_PIN = 'admin2026';
 
 type AdminTab = 'company' | 'simulator' | 'projects' | 'export';
 
@@ -66,7 +66,7 @@ export function AdminModal({ open, onClose }: AdminModalProps) {
       id: `obra-${Date.now()}`,
       title: 'Nova Obra Executada',
       category: 'Construção Civil',
-      location: 'Pombal, Leiria',
+      location: 'Lisboa',
       area: '200 m²',
       duration: '4 Semanas',
       summary: 'Descrição breve da obra executada e materiais aplicados.',
@@ -234,7 +234,7 @@ export const PROJECTS = DEFAULT_SITE_DATA.projects;
               Acesso Reservado à Equipa
             </h4>
             <p className="mt-1 text-xs text-[#DECBB4]/75">
-              Introduza o código de acesso (PIN padrão: <code className="text-[#E5B869]">bma2026</code>)
+              Introduza o código de acesso (PIN padrão: <code className="text-[#E5B869]">admin2026</code>)
             </p>
             <input
               type="password"

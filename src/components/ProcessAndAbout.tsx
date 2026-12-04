@@ -61,13 +61,13 @@ export function ProcessAndAbout() {
 
             <div className="lg:col-span-6">
               <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#A6652A]">
-                Sobre o Grupo B.M.A &amp; Filhos
+                Sobre {COMPANY_INFO.shortName}
               </span>
               <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#1E1510] sm:text-4xl">
                 Mais de duas décadas a construir confiança de Norte a Sul.
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#4A3B2F] sm:text-lg">
-                Com sede em Pombal e atuação em todo o território nacional, o{' '}
+                Com sede em Lisboa e atuação em todo o território nacional, a{' '}
                 <strong className="text-[#1E1510]">{COMPANY_INFO.name}</strong> soma mais de 20
                 anos de experiência, mais de 1000 projetos concluídos e uma equipa com mais de 20
                 profissionais dedicados.
@@ -103,7 +103,7 @@ export function ProcessAndAbout() {
                     <h4 className="font-display text-sm font-bold text-[#1E1510]">
                       Norte a Sul do País
                     </h4>
-                    <p className="mt-0.5 text-xs text-[#6E5947]">Sede em Pombal, Leiria</p>
+                    <p className="mt-0.5 text-xs text-[#6E5947]">Sede em Lisboa</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

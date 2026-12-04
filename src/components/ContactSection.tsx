@@ -73,7 +73,7 @@ export function ContactSection() {
               <div className="rounded-2xl border border-white/10 bg-[#150F0B]/70 p-5">
                 <MapPin className="h-5 w-5 text-[#E5B869]" />
                 <div className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#DECBB4]/70">
-                  Sede — Pombal
+                  Sede — Lisboa
                 </div>
                 <div className="mt-1 text-sm font-medium text-[#EFE4D6]">
                   {COMPANY_INFO.address}, {COMPANY_INFO.postalCode}

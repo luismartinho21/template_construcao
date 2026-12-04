@@ -83,19 +83,19 @@ export const PROCESS_STEPS = [
 
 export const DEFAULT_SITE_DATA: SiteData = {
   company: {
-    name: 'Grupo B.M.A & Filhos, Lda.',
-    shortName: 'Grupo B.M.A & Filhos',
+    name: 'Vértice Obra & Construções, Lda.',
+    shortName: 'Vértice Obra',
     heroBadge: 'EXCELÊNCIA EM CONSTRUÇÃO',
     tagline: 'Do projeto à entrega, somos o seu parceiro de confiança na construção.',
-    phoneDisplay: '+351 924 868 864',
-    phoneHref: 'tel:+351924868864',
-    whatsappBase: 'https://wa.me/351924868864',
-    email: 'coo@grupobma.pt',
-    website: 'www.grupobma.pt',
-    instagram: '@grupobma.pt',
-    instagramHref: 'https://instagram.com/grupobma.pt',
-    address: 'Quinta da Gramela, Edifício Pombal Fashion, Lojas 26-27',
-    postalCode: '3100-348 Pombal',
+    phoneDisplay: '+351 910 000 000',
+    phoneHref: 'tel:+351910000000',
+    whatsappBase: 'https://wa.me/351910000000',
+    email: 'geral@verticeobra.pt',
+    website: 'www.verticeobra.pt',
+    instagram: '@verticeobra.pt',
+    instagramHref: 'https://instagram.com/verticeobra.pt',
+    address: 'Av. da República, N.º 120',
+    postalCode: '1050-196 Lisboa',
     region: 'Atuação Nacional — Norte a Sul de Portugal',
   },
   simulatorRates: {
@@ -176,10 +176,10 @@ export const DEFAULT_SITE_DATA: SiteData = {
   ],
   projects: [
     {
-      id: 'moradia-pombal',
+      id: 'moradia-lisboa',
       title: 'Moradia Unifamiliar & Cobertura Antracite',
       category: 'Construção Civil',
-      location: 'Pombal, Leiria',
+      location: 'Cascais, Lisboa',
       area: '260 m²',
       duration: 'Chave-na-Mão',
       summary:

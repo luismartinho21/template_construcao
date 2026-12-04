@@ -1,4 +1,4 @@
-# Website Institucional & Simulador de Pré-Orçamento — Grupo B.M.A & Filhos
+# Website Institucional & Simulador de Pré-Orçamento — Vértice Obra
 
 Website desenvolvido em **React + TypeScript + Vite + Tailwind CSS v4**, pronto a publicar em qualquer alojamento estático (cPanel, Apache/Nginx, Cloudflare Pages, Vercel ou Netlify).
 
@@ -18,8 +18,8 @@ npm run dev      # abre em http://localhost:5173 para testar localmente
 O site inclui um **Painel Admin** integrado para editar textos, contactos, preços por m² do simulador e obras do portfólio sem mexer diretamente em código:
 
 1. Desça até ao **rodapé** do site e clique no botão **`Admin`** (canto inferior direito).
-2. Introduza o código PIN padrão: **`bma2026`**
-   - *(Para alterar o PIN, edite `const ADMIN_PIN = 'bma2026'` em `src/components/AdminModal.tsx`.)*
+2. Introduza o código PIN padrão: **`admin2026`**
+   - *(Para alterar o PIN, edite `const ADMIN_PIN = 'admin2026'` em `src/components/AdminModal.tsx`.)*
 3. Faça as alterações pretendidas nas abas:
    - **Empresa & Contactos** (telefone, WhatsApp, e-mail, morada, frase principal)
    - **Simulador (€/m²)** (intervalos de preço por m² para Residencial, Comercial e Armazém)
@@ -41,15 +41,13 @@ Coloque as fotografias reais da empresa na pasta `public/images/` mantendo os no
 
 ---
 
-## 4. Como gerar e publicar em produção (`www.grupobma.pt`)
+## 4. Como gerar e publicar em produção
 ```bash
 npm run build
 ```
 O comando gera a pasta **`dist/`** com todos os ficheiros otimizados.
 - **Alojamento tradicional (cPanel / FTP)**: carregue o conteúdo da pasta `dist/` para `public_html/`.
 - **Cloudflare Pages / Vercel / Netlify**: configure o comando de build `npm run build` e o diretório de saída `dist`.
-
-*(Nota: se publicar na raiz do domínio `www.grupobma.pt`, certifique-se de que `base` em `vite.config.ts` está definido como `'/'` ou `'./'`.)*
 
 ---
 

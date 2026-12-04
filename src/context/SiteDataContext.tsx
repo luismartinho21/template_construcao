@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { DEFAULT_SITE_DATA, type SiteData } from '../data/siteData';
 
-const STORAGE_KEY = 'bma_site_data_v1';
+const STORAGE_KEY = 'vertice_site_data_v1';
 
 interface SiteDataContextValue {
   data: SiteData;

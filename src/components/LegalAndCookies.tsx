@@ -4,7 +4,7 @@ import { useSiteData } from '../context/SiteDataContext';
 
 export type LegalDocType = 'privacy' | 'cookies' | 'terms' | null;
 
-const STORAGE_KEY = 'bma_cookie_consent';
+const STORAGE_KEY = 'vertice_cookie_consent';
 
 interface CookieBannerProps {
   onOpenLegal: (doc: LegalDocType) => void;
