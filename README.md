@@ -1,6 +1,10 @@
 # Website Institucional & Simulador de Pré-Orçamento — Vértice Obra
 
-Website desenvolvido em **React + TypeScript + Vite + Tailwind CSS v4**, pronto a publicar em qualquer alojamento estático (cPanel, Apache/Nginx, Cloudflare Pages, Vercel ou Netlify).
+> **Demo ao vivo (GitHub Pages):** [https://luismartinho21.github.io/template_construcao/](https://luismartinho21.github.io/template_construcao/)
+
+Template de website institucional para empresas de construção, remodelações e coberturas desenvolvido em **React + TypeScript + Vite + Tailwind CSS v4**, pronto a adaptar para novos clientes e publicar em qualquer alojamento estático (GitHub Pages, cPanel, Apache/Nginx, Cloudflare Pages, Vercel ou Netlify).
+
+*(Pode clicar em **"Use this template"** no GitHub para criar rapidamente um novo repositório para cada cliente.)*
 
 ---
 
